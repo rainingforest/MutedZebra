@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MutedZebra/MutedZebra.vcxproj" Id="d6c48ade-b3b7-4a8e-98f9-548f7661cfca" />
+</Solution>
