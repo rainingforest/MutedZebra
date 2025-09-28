@@ -4,25 +4,10 @@ import dark.console;
 import dark.console.color;
 
 
-static auto pauseOrWarn(dark::console::ConsoleHandle cHandle) -> bool const {
+static constexpr int SUCCESS = 0, PAUSE_FAILURE = -1;
 
-	dark::console::ConsoleHandle console(cHandle);
 
-	auto pError = console.pause();
-
-	if (!pError.has_value()) {
-		std::string error = pError.error().message();
-		auto args = std::make_format_args(error);
-		auto formatted = std::vformat("Error pausing.\nError:\n{}\n", args);
-		std::cerr << formatted << std::endl;
-		return false;
-	}
-
-	return true;
-
-}
-
-int main() {
+auto main() -> int {
 
 	dark::console::ConsoleHandle con;
 	dark::console::color::ConsoleColor conColor(con);
@@ -31,8 +16,9 @@ int main() {
 
 	std::println("Hello, MutedZebra!");
 
-	auto pErr = pauseOrWarn(con);
+	err = conColor.SetBackground(dark::console::color::Color::BrightWhite);
+	err = conColor.SetForeground(dark::console::color::Color::Black);
 
-	return pErr ? 0 : -1;
+	return con.pause().has_value() ? SUCCESS : PAUSE_FAILURE;
 
 }
